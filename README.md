@@ -1,4 +1,4 @@
-# 🚦 Detección de señales de tráfico circulares con YOLO11
+# 🚦 Detección de señales de tráfico circulares con YOLOv8
 
 Proyecto piloto de **visión artificial**: un modelo de detección de objetos entrenado con muy pocos datos (54 imágenes) que localiza señales de tráfico circulares en fotos y en vídeo real de conducción urbana por Madrid.
 
@@ -19,23 +19,26 @@ Comprobar si un modelo ligero, entrenado con un dataset pequeño y sin GPU, es c
 | Paso | Herramienta | Descripción |
 |------|-------------|-------------|
 | 1. Anotación | [CVAT](https://www.cvat.ai/) | Etiquetado manual de las señales circulares (clase `senal`) en 54 fotografías |
-| 2. Entrenamiento | [Ultralytics YOLO11](https://docs.ultralytics.com/) + Google Colab | Entrenamiento de un modelo de detección, solo con CPU |
+| 2. Entrenamiento | [Ultralytics YOLOv8n](https://docs.ultralytics.com/) + Google Colab | 50 épocas, imágenes de 640 px, solo CPU (32 minutos) |
 | 3. Validación | Ultralytics | Inferencia con `best.pt` sobre fotos nuevas, no usadas en el entrenamiento |
 | 4. Prueba en vídeo | Ultralytics | Inferencia sobre un vídeo de 1 minuto grabado con cámara GoPro en el centro de Madrid |
 
 ## 📊 Resultados
 
+Dataset: 54 imágenes con 89 señales anotadas. Velocidad de inferencia en CPU: unos 110 ms por imagen.
+
 | Métrica | Valor |
 |---------|-------|
-| mAP50 | **[completar]** |
-| mAP50-95 | **[completar]** |
-| Precisión | **[completar]** |
-| Recall | **[completar]** |
-| Épocas | **[completar]** |
+| mAP50 | 0,955 |
+| mAP50-95 | 0,865 |
+| Precisión | 0,976 |
+| Recall | 0,933 |
+
+> ⚠️ **Nota importante:** en esta primera versión, la validación se hizo sobre las mismas 54 imágenes del entrenamiento, por lo que estas métricas son optimistas: indican que el modelo aprendió bien el dataset, no cuánto generaliza. La prueba real de generalización es el vídeo, que el modelo no había visto nunca. En la versión 2 se separarán entrenamiento y validación.
 
 ![Curvas de entrenamiento](results.png)
 
-**En el vídeo:**
+**En el vídeo (datos nunca vistos por el modelo):**
 - Detecta señales en la calle con confianzas de **0,91 a 0,96**, incluso con varias señales en la misma imagen.
 - Funciona bajo la luz amarilla de los túneles: el límite de velocidad de 30 se detecta con una confianza de **0,94**.
 
@@ -47,6 +50,7 @@ Comprobar si un modelo ligero, entrenado con un dataset pequeño y sin GPU, es c
 
 ## 🚀 Próximos pasos
 
+- [ ] Separar entrenamiento y validación (por ejemplo 80/20) para obtener métricas fiables
 - [ ] Ampliar el dataset a 150–300 imágenes, con más escenas nocturnas, de contraluz y de túneles
 - [ ] Comparar la versión 1 con la versión 2 usando las mismas métricas
 - [ ] Clasificar el tipo de señal (prohibición, obligación, límite de velocidad...), no solo detectarla
@@ -58,6 +62,7 @@ Comprobar si un modelo ligero, entrenado con un dataset pequeño y sin GPU, es c
 |---------|-------------|
 | `entrenamiento.ipynb` | Notebook de Google Colab con el entrenamiento y la inferencia |
 | `results.png` | Curvas de entrenamiento generadas por Ultralytics |
+| `ejemplo_validacion.jpg` | Predicciones del modelo sobre un lote de imágenes |
 | `demo_calle.gif`, `demo_tunel.gif` | Fragmentos del vídeo con las detecciones |
 
 ## 👤 Autor
