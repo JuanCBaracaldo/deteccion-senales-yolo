@@ -20,7 +20,7 @@ Comprobar si un modelo ligero, entrenado con un dataset pequeño y sin GPU, es c
 |------|-------------|-------------|
 | 1. Anotación | [CVAT](https://www.cvat.ai/) | Etiquetado manual de las señales circulares (clase `senal`) en 54 fotografías |
 | 2. Entrenamiento | [Ultralytics YOLOv8n](https://docs.ultralytics.com/) + Google Colab | 50 épocas, imágenes de 640 px, solo CPU (32 minutos) |
-| 3. Validación | Ultralytics | Inferencia con `best.pt` sobre fotos nuevas, no usadas en el entrenamiento |
+| 3. Prueba con fotos nuevas | Ultralytics | Inferencia con best.pt sobre fotos no usadas en el entrenamiento |
 | 4. Prueba en vídeo | Ultralytics | Inferencia sobre un vídeo de 1 minuto grabado con cámara GoPro en el centro de Madrid |
 
 ## 📊 Resultados
